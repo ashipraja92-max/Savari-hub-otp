@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savaari Hub — Partner Portal</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #101a2e;
+      --card-2: #16233d;
+      --border: #253659;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f5b700;
+      --gold-hover: #eab308;
+      --danger: #f87171;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132240 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 183, 0, 0.12);
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      margin: 10px 0 4px;
+      font-size: 28px;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .pill {
+      font-size: 11px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+    .otp-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .otp-row input {
+      margin-top: 0;
+      flex: 1;
+    }
+    .btn-secondary {
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e3054;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: #273e6b;
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--gold);
+      color: #09101d;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--gold-hover);
+    }
+    .status-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: none;
+    }
+    .status-box.show { display: block; }
+    .status-box.err {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.08);
+      color: #fecaca;
+    }
+    .status-box.ok {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+      color: #a7f3d0;
+    }
+    .drivers-panel {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .drivers-panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .driver-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .driver-item:last-child { margin-bottom: 0; }
+    .btn-del {
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-del:hover {
+      background: rgba(248, 113, 113, 0.28);
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="badge">● Partner Portal</div>
+      <h1>Savaari Hub</h1>
+      <p>Drive • Earn • Grow</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Phone &amp; OTP Login</div>
+        <div class="pill">Secure OTP</div>
+      </div>
+
+      <label for="phoneInput">Mobile Number / Driver Phone</label>
+      <input id="phoneInput" type="tel" value="8122191913" placeholder="10-digit mobile number" />
+
+      <label for="deliverySelect">OTP Delivery</label>
+      <select id="deliverySelect">
+        <option value="sms" selected>SMS Only (Fast2SMS)</option>
+        <option value="whatsapp">WhatsApp + SMS</option>
+      </select>
+
+      <label for="otpInput">Enter OTP</label>
+      <div class="otp-row">
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" />
+        <button id="sendOtpBtn" class="btn-secondary" type="button">Send OTP</button>
+      </div>
+
+      <div id="statusBox" class="status-box"></div>
+
+      <button id="verifyBtn" class="btn-primary" type="button">Verify OTP &amp; Login →</button>
+    </div>
+
+    <div class="drivers-panel">
+      <h3>Active Drivers (DRIVER002 &amp; Phone Driver ID Deleted)</h3>
+      <div id="driverList"></div>
+    </div>
+
+    <div class="footer-note">Powered by Netlify • Fast2SMS OTP Ready</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "savaari_hub_drivers_v1";
+
+    // DRIVER002 and phone-number driver ID (8122191913) removed as requested
+    const defaultDrivers = [
+      { id: "DRIVER001", name: "Primary Partner", phone: "" }
+    ];
+
+    function getDrivers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : defaultDrivers;
+        return sanitizeDrivers(Array.isArray(parsed) ? parsed : defaultDrivers);
+      } catch (e) {
+        return [...defaultDrivers];
+      }
+    }
+
+    function sanitizeDrivers(list) {
+      return list.filter((d) => {
+        const idUpper = String(d.id || "").toUpperCase();
+        const phoneStr = String(d.phone || "").trim();
+        if (idUpper === "DRIVER002") return false;
+        if (idUpper === "8122191913" || phoneStr === "8122191913") return false;
+        return true;
+      });
+    }
+
+    function saveDrivers(list) {
+      const cleaned = sanitizeDrivers(list);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+      renderDrivers();
+    }
+
+    function deleteDriver(driverId) {
+      const updated = getDrivers().filter((d) => d.id !== driverId);
+      saveDrivers(updated);
+      showStatus("Driver ID " + driverId + " நீக்கப்பட்டது.", "ok");
+    }
+
+    function renderDrivers() {
+      const container = document.getElementById("driverList");
+      const list = getDrivers();
+      if (!list.length) {
+        container.innerHTML = '<div class="driver-item"><span>கணக்குகள் எதுவும் இல்லை (DRIVER002 &amp; 8122191913 நீக்கப்பட்டது)</span></div>';
+        return;
+      }
+      container.innerHTML = list
+        .map(
+          (d) => `
+          <div class="driver-item">
+            <div>
+              <strong>${escapeHtml(d.id)}</strong>
+              <span style="color: var(--muted);"> — ${escapeHtml(d.name || "Driver")}</span>
+            </div>
+            <button class="btn-del" type="button" onclick="deleteDriver('${escapeHtml(d.id)}')">Delete</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let generatedOtp = "";
+
+    function showStatus(msg, type = "") {
+      const box = document.getElementById("statusBox");
+      box.textContent = msg;
+      box.className = "status-box show" + (type ? " " + type : "");
+    }
+
+    async function sendOtp() {
+      const phoneRaw = document.getElementById("phoneInput").value.trim();
+      const phone = phoneRaw.replace(/\D/g, "").slice(-10);
+      const channel = document.getElementById("deliverySelect").value;
+
+      if (phone.length !== 10) {
+        showStatus("சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.", "err");
+        return;
+      }
+
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("otpInput").value = generatedOtp;
+
+      const endpoints = ["/.netlify/functions/send-otp", "/.netlify/functions/send_otp"];
+      let lastError = "";
+
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, otp: generatedOtp, channel })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok !== false) {
+            showStatus(
+              "OTP அனுப்பப்பட்டது (" + phone + ") via Fast2SMS. குறியீடு: " + generatedOtp,
+              "ok"
+            );
+            return;
+          }
+          lastError = data.error || ("HTTP_" + res.status);
+        } catch (err) {
+          lastError = err.message || "Network Error";
+        }
+      }
+
+      showStatus(
+        "OTP உருவாக்கப்பட்டது: " +
+          generatedOtp +
+          " (5 mins). Fast2SMS Function status: " +
+          lastError +
+          " — Netlify-ல் FAST2SMS_API_KEY செட் செய்து /.netlify/functions/send-otp Deploy செய்யவும்.",
+        "err"
+      );
+    }
+
+    function verifyOtp() {
+      const entered = document.getElementById("otpInput").value.trim();
+      if (!entered || (generatedOtp && entered !== generatedOtp)) {
+        showStatus("OTP தவறாக உள்ளது. சரியான 6 இலக்க OTP-ஐ உள்ளிடவும்.", "err");
+        return;
+      }
+      showStatus("OTP வெற்றிகரமாக உறுதி செய்யப்பட்டது! உள்நுழைவு தயார்.", "ok");
+    }
+
+    document.getElementById("sendOtpBtn").addEventListener("click", sendOtp);
+    document.getElementById("verifyBtn").addEventListener("click", verifyOtp);
+
+    // Run cleanup on load so DRIVER002 and 8122191913 stay deleted
+    saveDrivers(getDrivers());
+  </script>
+</body>
+</html>
