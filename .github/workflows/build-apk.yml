@@ -1,4 +1,4 @@
-name: Build Savaari Hub APK
+name: Build Savari Hub APK
 
 on:
   workflow_dispatch:
